@@ -13,15 +13,30 @@
   function price(value) {
     const s = String(value == null ? '' : value).trim().replace(/[$\s]/g, '');
     if (!s) return null;
+    if (s.includes(',') && !/^\d+,\d{1,2}$/.test(s) && !/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s)) return null;
     const normalized = /^\d+,\d{1,2}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
     if (!/^\d+(?:\.\d{0,2})?$/.test(normalized)) return null;
     const n = Number(normalized);
     return Number.isFinite(n) && n >= 0 ? round(n) : null;
   }
   function redact(text) {
-    return String(text||'').replace(/\b(?:CLABE|tarjeta|cuenta)(?:\s+(?:n[úu]mero|terminaci[oó]n|terminada|de|cr[eé]dito|d[eé]bito|en))*\s*[:#-]?\s*(?:\d[ -]?){4,19}/gi,'[IDENTIFICADOR OCULTO]')
-      .replace(/\b(?:\d[ -]?){13,19}\b/g,'[IDENTIFICADOR OCULTO]')
-      .replace(/\bsaldo(?:\s+(?:disponible|actual|anterior|total|al corte))*\s*[:=]?\s*\$?\s*[\d,]+(?:\.\d{1,2})?/gi,'[SALDO OCULTO]');
+    const linea24 = String(text||'')
+    // IM-7: detenerse antes de un importe decimal separado y cerrar solo grupos completos.
+    .replace(/(?:\bxx)?\d(?:(?! +\d+\.\d)[ -]*\d){12,18}(?!\d)/gi,'[IDENTIFICADOR OCULTO]');
+    // Solo frases completas de compra. Nunca eximir un mensaje con datos adicionales.
+    if (/^(?:(?:recarga(?: de)?|compré|le puse) saldo(?: de)?|pago (?:tdc|tarjeta)|abono a tarjeta|mesa disponible|cine xxx|refacción modelo xxx-) *\$?\d{1,4}(?:,\d{3})?(?:\.\d{1,2})?(?: pesos)?(?: al celular| para la caseta)?$|^cuenta \d{4} del restaurante$/i.test(linea24.trim())) return linea24;
+    return linea24
+    .replace(/\b(?:saldo de(?: mi cuenta)?|disponible)\s+[-+−]?\s*\$?\d[\d,.]*(?:\s*pesos\b)?/gi,'[SALDO OCULTO]')
+    .replace(/\b(?:xx|tdc\s+)\d{4,19}\b/gi,'[IDENTIFICADOR OCULTO]')
+    .replace(/\bsaldo\s*[:=]?\s+de\s+(?:(?:[-+−]\s*)?(?:\$|MXN\b)\s*[-+−]?\s*\d[\d,.]*|[-+−]?\s*\d+(?:[,.]\d+)+\s*(?:pesos\b|MXN\b)?|[-+−]?\s*\d+\s*MXN\b)/gi,'[SALDO OCULTO]')
+    .replace(/\bdisponible\s+[-+−]?\s*\d+(?:[,.]\d+)+/gi,'[SALDO OCULTO]')
+    .replace(/\b[xX]{3,}(?:[ -]+[xX]+)*[ -]*\d(?:(?! \d+\.\d)[ -]?\d){3,18}(?!\d)/g,'[IDENTIFICADOR OCULTO]')
+    .replace(/\b(?:saldo(?:\s+(?:disponible|actual|anterior|total|al corte|en cuenta|es)(?:\s+de)?)*\s*[:=]?\s*|disponible\s*(?:[:=]\s*|(?=(?:MXN|USD|M\.?\s*N\.?|pesos|\$))))(?:(?:MXN|USD|M\.?\s*N\.?|pesos|\$|[-+−])\s*)*[\d,]+(?:\.\d+)?/gi,'[SALDO OCULTO]')
+      .replace(/(?:\b(?:terminaci[oó]n|cta\.?|tarjeta|cuenta)\s*[:#-]?\s*[*xX]*\s*|(?:\*+\s*|[xX]{3,}(?=\d)))\d(?:(?! \d+\.\d)[ -]?\d){3,18}(?!\d)/gi,'[IDENTIFICADOR OCULTO]')
+      .replace(/\bsaldo(?:\s+(?:disponible|actual|anterior|total|al corte))*\s*[:=]?\s*(?:(?:MXN|USD|M\.?\s*N\.?|pesos|\$)\s*)*[-+]?\s*[\d,]+(?:\.\d{1,2})?/gi,'[SALDO OCULTO]')
+    .replace(/\b(?:cta\.?|cuenta|tarjeta|clabe)\s*(?:no\.?|núm\.?)?\s*[:#-]?\s*\d(?:(?! \d+\.\d)[ -]?\d){4,18}(?!\d)/gi,'[IDENTIFICADOR OCULTO]')
+    .replace(/\b(?:CLABE|tarjeta|cuenta)(?:\s+(?:n[úu]mero|terminaci[oó]n|terminada|de|cr[eé]dito|d[eé]bito|en))*\s*[:#-]?\s*\d(?:(?! \d+\.\d)[ -]?\d){3,18}(?!\d)/gi,'[IDENTIFICADOR OCULTO]')
+    .replace(/\bsaldo(?:\s+(?:disponible|actual|anterior|total|al corte))*\s*[:=]?\s*\$?\s*[\d,]+(?:\.\d{1,2})?/gi,'[SALDO OCULTO]');
   }
   function ordered(list) {
     return (list.items || []).filter(x => !x.del).map((x, i) => ({x, i}))
