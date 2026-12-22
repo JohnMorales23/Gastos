@@ -2,8 +2,8 @@
 // La versión cambia en 3 lugares a la vez (V, SHELL y el ?v= de compras-model.js en index.html)
 // Fase 1 (2026.11.02-diseno.1): se agregan las letras de la app (Manrope y Bricolage Grotesque, OFL) al armazón
 // Fase 2 (2026.11.02-diseno.2): Inicio y la hoja de Registrar; mismo armazón, versión nueva
-const V = 'jk-compras-20261221-p26';
-const SHELL = ['compras-model.js?v=20261221-p26', './', 'index.html', 'manifest.json?v=p26', 'logo.png?v=3', 'icon.png?v=2', 'icon-192.png?v=2', 'icon-192.png?v=3', 'icon-maskable-512.png?v=3', 'icon-512.png?v=3', 'fonts/manrope-latin-wght.woff2', 'fonts/bricolage-latin-wght.woff2'];
+const V = 'jk-compras-20261222-p271';
+const SHELL = ['compras-model.js?v=20261222-p271', './', 'index.html', 'manifest.json?v=p271', 'logo.png?v=3', 'icon.png?v=2', 'icon-192.png?v=2', 'icon-192.png?v=3', 'icon-maskable-512.png?v=3', 'icon-512.png?v=3', 'fonts/manrope-latin-wght.woff2', 'fonts/bricolage-latin-wght.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
 });
