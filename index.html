@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.22-premium.2.7.1">
+<meta name="application-version" content="2026.12.23-premium.2.8.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
-<link rel="manifest" href="manifest.json?v=p271">
+<link rel="manifest" href="manifest.json?v=p281">
 <meta name="theme-color" content="#F7F3EC">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -608,12 +608,23 @@ main{max-width:560px;padding-inline:16px}
 #origen27::backdrop{background:#101b338c}
 #origen27 button{width:100%;margin-top:10px;min-height:48px}
 .monto27,.precio27{display:inline-block;vertical-align:middle;width:4.15em;height:1.08em;background-color:currentColor;-webkit-mask:var(--velo27) center/contain no-repeat;mask:var(--velo27) center/contain no-repeat}
+#pago28{grid-template-columns:1fr 1fr;scroll-margin:10px}
+#pago28 button{min-height:46px}
+#pago28 button[aria-checked=true]::before{content:'✓ ';font-weight:800}
+#pago28 button:focus-visible{outline:2px solid var(--c-texto);outline-offset:2px}
+#pagoMes28 .bl{gap:8px;align-items:center;margin:10px 0 0}
+#pagoMes28 .bl span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+#actualizar28{margin:6px 0 12px;min-height:46px;line-height:1.3}
+#ml .bot{flex-wrap:wrap;row-gap:6px}
+#xl select{max-width:100%;min-height:44px;margin-top:6px}
 </style></head>
 <body><div id="jkIntro" aria-hidden="true"><img src="icon-192.png?v=2" alt=""><span>FAMILIAR</span></div>
-<script>try{if(localStorage.portada27==="p271")document.documentElement.classList.add("sinPortada")}catch(_){}</script><div id="splash"><img src="logo.png?v=3" alt=""></div>
+<script>try{if(localStorage.portada27==="p28")document.documentElement.classList.add("sinPortada")}catch(_){}</script><div id="splash"><img src="logo.png?v=3" alt=""></div>
 <header id="hd"><img src="icon-192.png?v=2" alt="JonKa"><h1 id="ht">Control de gastos</h1><p id="hs">Tus finanzas, en orden.</p>
 <button id="hdaju" class="hdb" type="button" aria-label="Ajustes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></header>
 <main>
+<button type="button" class="out" id="actualizar28" hidden>Hay una versión nueva · Actualizar</button>
+<div id="alerta28" class="warn" role="status" hidden></div>
 <!-- Primera vez -->
 <section id="cfg" class="card gold" hidden>
 <h2>Conectar mi hoja</h2>
@@ -662,6 +673,7 @@ main{max-width:560px;padding-inline:16px}
 <div><label for="mdia">Ver los gastos de un día</label><input id="mdia" type="date"></div>
 <div><label for="mq">Buscar</label><input id="mq" type="search" autocomplete="off" placeholder="Ej. tacos, Oxxo…"></div>
 <div class="two"><div><label for="mk">Categoría</label><select id="mk"><option value="">Todas</option><option>Esencial</option><option>Mantener</option><option>Innecesario</option></select></div><div id="mpw" hidden><label for="mp">Quién</label><select id="mp"></select></div></div>
+<div><label for="mpago">Forma de pago</label><select id="mpago"><option value="">Todas</option><option>Efectivo</option><option>Tarjeta</option><option>Sin dato</option></select></div>
 <div class="chips"><button class="chip" data-d="hoy">Hoy</button><button class="chip" data-d="ayer">Ayer</button><button class="chip" data-d="todo">Últimos</button></div>
 <div id="mres" hidden></div>
 </div>
@@ -687,6 +699,7 @@ main{max-width:560px;padding-inline:16px}
 <div id="lsm" class="warn" hidden></div>
 <div id="lfo" hidden>
 <div class="two"><div><label for="lck">Categoría del gasto</label><select id="lck"><option>Esencial</option><option>Mantener</option><option>Innecesario</option></select></div></div>
+<div><label for="lgoPago">Forma de pago</label><select id="lgoPago"><option value="">Elige una opción</option><option>Efectivo</option><option>Tarjeta</option></select></div>
 <button id="lgo" type="button" class="pri" style="margin-top:10px">Guardar como gasto</button>
 </div>
 </div>
@@ -701,6 +714,7 @@ main{max-width:560px;padding-inline:16px}
 </section>
 <section id="p-rep" class="pg" hidden>
 <div class="card gold"><div class="trow"><h2 id="rt">Resumen del mes</h2><span data-eye></span></div><div id="rb"></div></div>
+<div class="card" id="pagoMes28" hidden></div>
 <div class="card" id="pyc" hidden><h2>Proyección del mes</h2><div id="pyb"></div></div>
 <div class="card" id="mpc" hidden><h2>Mapa del mes</h2><div id="mpb"></div></div>
 <div class="card" id="clc"><h2 id="clt">Cierre de mes</h2><div><label for="cmes">Mes</label><input id="cmes" type="month"></div><div id="clb"><div class="vacio">Cargando…</div></div><button id="clp" type="button" class="out" style="margin-top:14px" hidden>Informe del mes en PDF</button></div>
@@ -749,6 +763,7 @@ main{max-width:560px;padding-inline:16px}
 <div><label for="xc">Nuevo gasto fijo</label><input id="xc" autocomplete="off" placeholder="Ej. Netflix"></div>
 <div class="two"><div><label for="xm">Monto</label><input id="xm" inputmode="decimal" placeholder="$0.00"></div><div><label for="xd">Día del mes</label><input id="xd" inputmode="numeric" placeholder="1 a 31"></div></div>
 <div><label for="xk">Categoría</label><select id="xk"><option>Esencial</option><option>Mantener</option><option>Innecesario</option></select></div>
+<div><label for="xaPago">Forma de pago</label><select id="xaPago"><option value="">Elige una opción</option><option>Efectivo</option><option>Tarjeta</option></select></div>
 <button id="xa" class="pri">Agregar gasto fijo</button>
 </div>
 </div>
@@ -763,8 +778,8 @@ main{max-width:560px;padding-inline:16px}
 </div>
 <div class="card">
 <h2>Preferencias</h2>
-<label class="chk"><input id="au" type="checkbox" checked><span>Guardar directo con IA<small id="aux">Al escribir un gasto se guarda sin pedirte revisarlo.</small></span></label>
-<label class="chk"><input id="vzd" type="checkbox" checked><span>Guardar la voz sin confirmar<small id="vzdx">Lo que dictes se guarda al momento y puedes deshacerlo unos segundos. Apagado, primero lo revisas.</small></span></label>
+<label class="chk"><input id="au" type="checkbox" checked><span>Guardar directo con IA<small id="aux">Si indicas cómo pagaste, se guarda al momento. Si falta el pago, te lo preguntamos.</small></span></label>
+<label class="chk"><input id="vzd" type="checkbox" checked><span>Guardar la voz sin confirmar<small id="vzdx">Si dices cómo pagaste, se guarda al momento y puedes deshacerlo unos segundos. Apagado, primero lo revisas.</small></span></label>
 <div><label for="yo">Mi inicial (para saber quién registró)</label><select id="yo"></select><p style="margin-top:6px;font-size:12px">K = Karla · J = Jonathan. Se agrega al final de cada gasto que registres desde este teléfono.</p></div>
 </div>
 <div class="card"><h2>Tipo de cambio y viaje</h2>
@@ -797,7 +812,7 @@ main{max-width:560px;padding-inline:16px}
 <div id="panel-respaldo" role="tabpanel" aria-labelledby="aj-respaldo" hidden>
 <div class="card">
 <h2>Respaldos</h2>
-<p>Se crea uno solo cada día 1. Aquí puedes crear otro ahora o volver a uno anterior (solo los gastos, columnas A a D).</p>
+<p>Se crea uno solo cada día 1. Aquí puedes crear otro ahora o volver a uno anterior (solo los gastos, columnas A a E).</p>
 <div class="two"><button id="rb1" class="out" type="button">Crear ahora</button><button id="rb2" class="out" type="button">Ver respaldos</button></div>
 <div id="rbl"></div>
 </div>
@@ -849,6 +864,11 @@ main{max-width:560px;padding-inline:16px}
 <div><label for="m">Monto</label><input id="m" inputmode="decimal" placeholder="Ej. 45,50" autocomplete="off" enterkeyhint="done" aria-describedby="mh"><p id="mh" class="ayuda">Número mayor que 0. Acepta 45,50 o 1,234.50.</p></div>
 <div><label id="kl">Categoría</label><div class="seg3" id="kb" role="radiogroup" aria-labelledby="kl"><button type="button" role="radio" data-cat="Esencial">Esencial</button><button type="button" role="radio" data-cat="Mantener">Mantener</button><button type="button" role="radio" data-cat="Innecesario">Innecesario</button></div>
 <select id="k" hidden aria-hidden="true" tabindex="-1"><option>Esencial</option><option>Mantener</option><option>Innecesario</option></select></div>
+<div><label id="pagoLabel">Forma de pago</label>
+<div class="seg3" id="pago28" role="radiogroup" aria-labelledby="pagoLabel" aria-describedby="pagoNota">
+<button type="button" role="radio" aria-checked="false" data-pago="Efectivo">Efectivo</button>
+<button type="button" role="radio" aria-checked="false" data-pago="Tarjeta">Tarjeta</button></div>
+<p class="ayuda" id="pagoNota" aria-live="polite">Para transferencias, elige Tarjeta.</p></div>
 <div class="quien"><span class="qi" id="rq" aria-hidden="true">?</span><span class="rc2" id="rqt">Quién: elige tu inicial en Ajustes.</span></div>
 <label class="chk"><input id="vjr" type="checkbox"><span>En dólares (modo viaje)<small>El monto se toma en dólares y se guarda en pesos con el tipo de cambio del día del gasto.</small></span></label>
 <!-- Foto del ticket a mano (B1): se guarda en Drive con el gasto y nunca va a la IA -->
@@ -909,7 +929,7 @@ main{max-width:560px;padding-inline:16px}
 <button type="button" data-t="lis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Compras</button>
 <button type="button" data-t="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-8M11 21V6M17 21v-10M3 21h18"/></svg>Reportes</button>
 </nav>
-<script src="compras-model.js?v=20261222-p271"></script>
+<script src="compras-model.js?v=20261223-p281"></script>
 <script>
 const $ = id => document.getElementById(id), L = localStorage;
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -959,7 +979,13 @@ function aprende(lista) {
   try { L.cm = JSON.stringify(m); } catch (e) {}
 }
 // "Tacos 150", "150 tacos", "tacos $150 ayer": solo si el concepto ya lo has registrado antes; si no, se usa la IA
-function parseLocal(t) {
+function pagoDicho28(t){
+  const efectivo=/\ben efectivo\b/i.test(t), tarjeta=/\b(?:con tarjeta|por transferencia)\b/i.test(t);
+  return efectivo===tarjeta?'':efectivo?'Efectivo':'Tarjeta';
+}
+function parseLocal(t,revisar=false) {
+  const pago=pagoDicho28(t);
+  t=String(t).replace(/\b(?:en efectivo|con tarjeta|por transferencia)\b[.,]?/ig,' ');
   t = String(t).trim().replace(/\s+/g, ' ');
   let fecha = hoy();
   const dm = /(?:^|\s)(hoy|ayer|antier|anteayer)(?=\s|$)/i.exec(t);
@@ -977,8 +1003,8 @@ function parseLocal(t) {
   c = c.replace(/\s+(por|de|en)$/i, '').trim();
   if (!(monto > 0) || monto >= 1e6 || !c || /\d/.test(c) || c.split(' ').length > 4) return null;
   const k = leeCM()[normC(c)];
-  if (!k) return null;
-  return { fecha, concepto: c.charAt(0).toUpperCase() + c.slice(1), cat: k, monto };
+  if (!k&&!revisar) return null;
+  return { fecha, concepto: c.charAt(0).toUpperCase() + c.slice(1), cat: k||$('k').value, monto, pago };
 }
 // Errores del servidor con código (B5): texto claro en lugar del mensaje crudo
 const CODIGOS = {
@@ -1164,6 +1190,7 @@ function setReg(s) { regEstado = s; document.body.dataset.reg = s; }
 function abreRegistro(opc) {
   const n = $('reg'); clearTimeout(regT);n.style.visibility=n.style.opacity=n.style.transition='';
   if (n.dataset.state !== 'open') {
+    if(!editando&&!borrId&&!$('c').value&&!$('m').value&&!$('ia').value&&!fotoActual&&!borradores27.size)ponPago28('');
     regTok++; regDe = document.activeElement;
     n.removeAttribute('inert'); n.setAttribute('aria-hidden', 'false'); n.dataset.state = 'open';
     ['hd', 'tabs'].forEach(id => $(id).setAttribute('inert', '')); document.querySelector('main').setAttribute('inert', '');
@@ -1204,6 +1231,18 @@ function ponGo(e, nota) {
   r.hidden = !nota; r.textContent = nota || ''; r.classList.toggle('mal', e === 'mal');
 }
 // Categoría con 3 botones; el select #k (oculto) sigue siendo la fuente para el resto del código
+let pagoActual28='';
+function ponPago28(pago, pedir=false){
+  pagoActual28=['Efectivo','Tarjeta'].includes(pago)?pago:'';
+  const grupo=$('pago28'), nota=$('pagoNota');
+  for(const b of grupo.children)b.setAttribute('aria-checked',String(b.dataset.pago===pagoActual28));
+  nota.classList.toggle('mal',pedir);
+  nota.textContent=pedir?'¿Cómo pagaste? Elige Efectivo o Tarjeta.':editando&&!pagoActual28?'Sin dato. Puedes dejarlo así.':'Para transferencias, elige Tarjeta.';
+  if(pedir){
+    grupo.firstElementChild.focus({preventScroll:true});
+    grupo.scrollIntoView({block:'center'});
+  }
+}
 function ponCat(k) {
   if (!CATS3.includes(k)) k = 'Esencial';
   $('k').value = k; document.querySelectorAll('#kb button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.cat === k)));
@@ -1252,8 +1291,9 @@ function avisoGuardado(c, m, j, cat, opc) {
   // M-3: si Deshacer falla por red, tiempo o la hoja ocupada, el aviso conserva el botón para reintentarlo (el gasto sigue en la hoja)
   const deshacer = async () => {
     const fila=leeMov()?.items.find(x=>x.row===j.row);
+    if(fila && j.pago!==undefined && (fila.pago||'')!==j.pago)return say('Cambió la forma de pago. Revisa Movimientos antes de borrar.');
     if(fila && normC(fila.c)===normC(c) && fila.m===m)return cambio27(fila,{accion:'borrar'});
-    try { await call({ accion: 'borrar', row: j.row, antes: { c, m } }); cifraPorAccion = true; say('Borrado: ' + nom + '.'); refrescar(); }
+    try { await call({ accion: 'borrar', row: j.row, antes: { c, m, pago:j.pago } }); cifraPorAccion = true; say('Borrado: ' + nom + '.'); refrescar(); }
     catch (e) {
       if (!e.fatal || e.ocupado) aviso(errMsg(e) + ' «' + nom + '» sigue guardado; toca Deshacer para reintentar.', deshacer, 9000);
       else say(errMsg(e));
@@ -1348,6 +1388,9 @@ async function call(body, ms) {
   try {
     const j = await peticion(body, ms);
     if (destino && destino === L.u) exitoHoja();
+    if(j.avisoPago || j.inicio?.avisoPago || body.accion==='inicio'){
+      const n=$('alerta28');n.textContent=j.avisoPago||j.inicio?.avisoPago||'';n.hidden=!n.textContent;
+    }
     return j;
   } catch (e) {
     if (destino && destino === L.u && (e.red || e.lento || e.sinJson || e.ocupado || e.general || e.status >= 400)) falloHoja(/Clave incorrecta/i.test(e.message));
@@ -1544,11 +1587,11 @@ function encola(items) {
 }
 // Suma un gasto a un resumen (para mostrarlo al instante, antes de que Google responda)
 function filtro27(){
-  return {desde:filtroDia,hasta:filtroDia,q:$('mq').value.trim(),cat:$('mk').value,de:$('mp').value,limite:300};
+  return {desde:filtroDia,hasta:filtroDia,q:$('mq').value.trim(),cat:$('mk').value,de:$('mp').value,pago:$('mpago').value,limite:300};
 }
 let vistaFiltro27=null,revision27=0;
 function coincide27(x,f){
-  return !f||((!f.desde||x.f===f.desde)&&(!f.cat||x.k===f.cat)&&(!f.de||(quienDe(x.c)||'-')===f.de)&&(!f.q||normC(x.c).includes(normC(f.q))));
+  return !f||((!f.pago||(x.pago||'Sin dato')===f.pago)&&(!f.desde||x.f===f.desde)&&(!f.cat||x.k===f.cat)&&(!f.de||(quienDe(x.c)||'-')===f.de)&&(!f.q||normC(x.c).includes(normC(f.q))));
 }
 // La caché contiene solo datos confirmados. Proyectar la cola nunca la suma dos veces.
 function proyecta27(r,m,f){
@@ -1559,7 +1602,7 @@ function proyecta27(r,m,f){
     if(r && !x.usd){
       if(mes===r.mesDe){
         total(casa?r.mes:r.proyectos);
-        if(casa){add(r.porDia,x.f,importe);add(r.porQuien,quienDe(x.c),importe)}
+        if(casa){add(r.mes.porPago,x.pago||'Sin dato',importe);add(r.porDia,x.f,importe);add(r.porQuien,quienDe(x.c),importe)}
       }
       if(casa)total((r.meses||[]).find(y=>y.m===mes));
     }
@@ -1574,7 +1617,7 @@ function proyecta27(r,m,f){
     if(it.antes)aplica({...it.antes,row:it.row},-1);
     if(it.accion!=='borrar'){
       const inicial=it.quien??L.yo;
-      aplica({row:it.row||0,f:it.fecha,c:sinQuien(it.concepto)+(inicial?' · '+inicial:''),k:it.cat,m:it.monto,usd:it.usd,pend:1,qid:it.id},1);
+      aplica({row:it.row||0,f:it.fecha,c:sinQuien(it.concepto)+(inicial?' · '+inicial:''),k:it.cat,m:it.monto,pago:it.pago||'',usd:it.usd,pend:1,qid:it.id},1);
     }
   }
   if(m)m.items.sort((a,b)=>(b.row||Infinity)-(a.row||Infinity));
@@ -1595,7 +1638,7 @@ function cambio27(x,datos,plazo=0){
     say('Hay un cambio pendiente en este gasto. Espera a que se guarde e inténtalo de nuevo.');
     return false;
   }
-  const it={id:nuevoId(),row:x.row,antes:{c:x.c,m:x.m,k:x.k,f:x.f},quien:quienDe(x.c),
+  const it={id:nuevoId(),row:x.row,antes:{c:x.c,m:x.m,k:x.k,f:x.f,pago:x.pago||''},quien:quienDe(x.c),
     fecha:x.f,concepto:x.c,monto:x.m,cat:x.k,...datos,hasta27:Date.now()+plazo};
   if(!encola([it]))return false;
   aplicaLocal();
@@ -1652,15 +1695,17 @@ async function save() {
   if (!okF) return say('Revisa la fecha: no puede ser futura.');
   if (!(okC && okM)) return;
   if (concepto.length>120 || monto>1000000 || !esFecha(fecha)) return say('Revisa fecha, concepto (máx. 120 caracteres) e importe (máx. 1,000,000).');
+  const pago=pagoActual28;
+  if(!pago && (!editando || editando.pago))return ponPago28('',true);
   const tok = regTok;
   if (editando) {
     const cat=$('k').value;
-    if(cambio27(editando,{accion:'editar',fecha,concepto,cat,monto})){
+    if(cambio27(editando,{accion:'editar',fecha,concepto,cat,monto,pago})){
       aprende([[concepto,cat]]);$('reg').dataset.instantaneo='1';cierraRegistro();say('Cambios en el teléfono. Envío pendiente.');
     }
     return;
   }
-  const item = { id: nuevoId(), fecha, concepto, cat: $('k').value, monto };
+  const item = { id: nuevoId(), fecha, concepto, cat: $('k').value, monto, pago };
   if (fotoActual) item.foto = { data: fotoActual };
 
   if (borrId) {
@@ -1681,7 +1726,7 @@ async function save() {
   guardoEnHoja = true;
   if (borrId) { guardaBor(leeBor().filter(x => x.id !== borrId)); borrId = ''; $('cn').hidden = true; }
   fotoActual = ''; pintaFoto(); partesPend = null; $('pt').hidden = true;
-  $('c').value = ''; $('m').value = ''; $('f').value = hoy(); limpiaAyudas();
+  $('c').value = ''; $('m').value = ''; $('f').value = hoy(); ponPago28(''); limpiaAyudas();
   $('reg').dataset.instantaneo='1';cierraRegistro();
   say('Guardado en el teléfono. Envío pendiente.');
 }
@@ -1708,12 +1753,13 @@ function pintaPartes(g) {
 }
 function guardarDividido() {
   if (!partesPend) return;
+  if(!pagoActual28)return ponPago28('',true);
   const p = partesPend, foto = fotoActual ? { data: fotoActual } : null;
-  const items = p.partes.map(x => { const it = { id: nuevoId(), fecha: p.fecha, concepto: p.concepto + ' - ' + x.concepto, cat: x.cat, monto: x.monto }; if (foto) it.foto = foto; return it; });
+  const items = p.partes.map(x => { const it = { id: nuevoId(), fecha: p.fecha, concepto: p.concepto + ' - ' + x.concepto, cat: x.cat, monto: x.monto, pago:pagoActual28 }; if (foto) it.foto = foto; return it; });
   if (!encola(items)) return;
   items.forEach(it => { aplicaLocal(it); aprende([[it.concepto, it.cat]]); });
   partesPend = null; fotoActual = ''; pintaFoto(); $('pt').hidden = true; $('c').value = ''; $('m').value = ''; $('f').value = hoy();
-  aviso('Guardado: ' + items.length + ' gastos del ticket.'); flush();
+  ponPago28(''); aviso('Guardado: ' + items.length + ' gastos del ticket.'); flush();
 }
 
 // Arma el envío de un dictado de Android (B5): el texto va con fuente «voz» y de 1 a 300 caracteres; si no, no se manda
@@ -1739,21 +1785,33 @@ async function ia(audio, opc) {
   const loc = audio ? null : parseLocal(texto); // gasto simple de algo que ya registraste: sin IA, al instante
   if (loc) {
     // I-1: si una voz anterior quedó en duda y ese mismo gasto ya aparece guardado, no se guarda otra vez
-    const ya = voz && directo ? yaGuardadoTrasDuda(loc) : null;
+    const ya = voz && directo && loc.pago ? yaGuardadoTrasDuda(loc) : null;
     $('ia').value = ''; delete $('ia').dataset.voz; syncEnviar();
     if (ya) { // N-1: el aviso ofrece «Es otro: guardarlo» por si de verdad fue otro gasto igual
       vozDuda = null; avisoGuardado(ya.c, ya.m, { row: ya.row }, ya.k, { voz: true, ya: true, otro: () => { if (agregaGasto({ id: nuevoId(), ...loc })) guardoEnHoja = true; } }); cierraRegistro(); return;
     }
-    if (directo) { if (agregaGasto({ id: nuevoId(), ...loc })) { guardoEnHoja = true; cierraRegistro(); } return; }
-    pintaPartes(null); $('f').value = loc.fecha; $('c').value = loc.concepto; montoCapturado27(loc.monto); ponCat(loc.cat);
+    if (directo && loc.pago) { if (agregaGasto({ id: nuevoId(), ...loc })) { guardoEnHoja = true; cierraRegistro(); } return; }
+    pintaPartes(null); $('f').value = loc.fecha; $('c').value = loc.concepto; montoCapturado27(loc.monto); ponCat(loc.cat); ponPago28(loc.pago,!loc.pago);
     return say('Listo: revisa los datos y pulsa Guardar gasto.');
   }
   // Con la IA apagada solo la voz (si el servidor la encendió) puede ir al servidor
   if (esFoto && !s.activa) { fotoActual = audio.data; pintaFoto(); return avisoManual('La IA está apagada: la foto quedó adjunta. Captura los datos a mano.'); }
+  if(!esFoto&&!voz&&!s.activa){
+    const pago=pagoDicho28(texto);
+    ponPago28(pago);
+    if(pago){
+      const simple=parseLocal(texto,true);
+      if(simple){
+        $('ia').value='';syncEnviar();$('f').value=simple.fecha;$('c').value=simple.concepto;
+        montoCapturado27(simple.monto);ponCat(simple.cat);
+        return say('Revisa el concepto y elige la categoría antes de guardar.');
+      }
+    }
+  }
   if (!esFoto && !voz && !s.activa) return avisoManual('La IA está apagada y no reconocí ese gasto. Sin IA solo se entiende «concepto y monto» de algo que ya registraste antes, como «tacos 45,50». Llénalo abajo a mano.'); // M4: no promete lo que no pasó
   if (voz && !s.voz) return avisoManual('La voz está apagada; registra a mano.');
   const body = voz && !audio ? envioDictado(texto, directo) : { accion: directo ? 'rapido' : 'interpretar', texto, audio, hoy: hoy() };
-  if(body && body.accion==='rapido') {body.id=nuevoId();body.vista27=true;}
+  if(body && body.accion==='rapido') {body.revisarPago=true;body.id=nuevoId();body.vista27=true;}
   if (!body) return avisoManual('El dictado es muy largo (máximo 300 caracteres). Dilo más corto o registra a mano.');
   $('ib').disabled = true; say(esFoto ? 'Leyendo ticket…' : directo ? 'Guardando…' : 'Interpretando…');
   const enCaja = audio ? null : $('ia').value, filasAntes = voz && directo ? filasVistas() : null;
@@ -1765,12 +1823,13 @@ async function ia(audio, opc) {
     if (enCaja !== null && $('ia').value === enCaja) { $('ia').value = ''; delete $('ia').dataset.voz; }
     syncEnviar();
     // Guardado directo: aviso con Deshacer (borra ese renglón con «borrar» y el row que devolvió el servidor); dup e inusual se dicen
-    if (directo) { cifraPorAccion = true; guardoEnHoja = true; avisoGuardado(g.concepto, g.monto, j, g.cat, { voz }); cierraRegistro(); if(j.inicio)acepta27(j);else refrescar(); return; }
+    if (directo && !j.revisarPago) { cifraPorAccion = true; guardoEnHoja = true; avisoGuardado(g.concepto, g.monto, j, g.cat, { voz }); cierraRegistro(); if(j.inicio)acepta27(j);else refrescar(); return; }
     if (esFoto) { fotoActual = audio.data; pintaFoto(); pintaPartes(g); } else pintaPartes(null);
     if (esFecha(g.fecha)) $('f').value = g.fecha;
     if (g.concepto) $('c').value = g.concepto;
     if (g.monto > 0) montoCapturado27(g.monto);
     if (['Esencial', 'Mantener', 'Innecesario'].includes(g.cat)) ponCat(g.cat);
+    ponPago28(g.pago,!g.pago);
     say(esFoto ? 'Listo: revisa los datos del ticket y pulsa Guardar gasto.' : 'Listo: revisa los datos y pulsa Guardar gasto.');
   } catch (e) {
     // Si la IA no pudo leer la foto, la foto no se pierde: queda adjunta para el registro manual
@@ -1823,7 +1882,7 @@ function diasInfo() { const h = hoy(), y = Number(h.slice(0, 4)), m = Number(h.s
 const proyeccion = tot => { const { dia, dias } = diasInfo(); return dia >= 3 && tot > 0 ? tot / dia * dias : 0; };
 function setConfig(cfg) { const r = JSON.parse(L.res||'{}'); r.config = cfg; L.res = JSON.stringify(r); pintaResumen(leeRes()); pintaAjustes(); pintaAvisos(); }
 let rbusy = false, sinInicio = false;
-const hayFiltro = () => !!(filtroDia || $('mq').value.trim() || $('mk').value || $('mp').value);
+const hayFiltro = () => !!(filtroDia || $('mq').value.trim() || $('mk').value || $('mp').value || $('mpago').value);
 async function resumen() {
   const rev=revision27;
   if (rbusy || busy || !L.u) return; rbusy = true; // si se está enviando, al terminar se refresca solo
@@ -1942,7 +2001,7 @@ function pintaUltimos() {
   if (!l.length) { box.append(el('div', 'vacio', 'Aún no hay gastos.')); return; }
   l.forEach(x => {
     const row = el('div', 'row'), izq = el('div', 'rl'), der = el('div', 'rr'), qn = quienDe(x.c), cuando = x.f === hoy() ? 'Hoy' : x.f === ayer() ? 'Ayer' : ddmm(x.f);
-    izq.append(el('div', 'rc1', sinQuien(x.c)), el('div', 'rc2', x.k + ' · ' + cuando + (x.pend ? ' · enviando…' : '')));
+    izq.append(el('div', 'rc1', sinQuien(x.c)), el('div', 'rc2', x.k + ' · ' + (x.pago||'Sin dato') + ' · ' + cuando + (x.pend ? ' · enviando…' : '')));
     der.append(el('div', 'rm', money(x.m))); if (qn) { const b = el('span', 'qb', qn); b.setAttribute('aria-label', 'Registró: ' + qn); der.append(b); }
     row.append(izq, der); box.append(row);
   });
@@ -1959,7 +2018,7 @@ const vozDirecta = () => { try { return L.vozDirecta !== '0'; } catch (e) { retu
 function pintaIA() {
   const s = iaDe(), off = !s.activa;
   $('vzd').checked = vozDirecta(); $('vzd').disabled = !s.voz;
-  $('vzdx').textContent = !s.voz ? 'La voz está apagada; registra a mano.' : 'Lo que dictes se guarda al momento y puedes deshacerlo unos segundos. Apagado, primero lo revisas.';
+  $('vzdx').textContent = !s.voz ? 'La voz está apagada; registra a mano.' : 'Si dices cómo pagaste, se guarda al momento y puedes deshacerlo unos segundos. Apagado, primero lo revisas.';
   $('fb').hidden = off; if (off) { $('ts').hidden = true; delete $('ts').dataset.state; } // leer el ticket con IA solo si está encendida
   $('iax').hidden = !off; $('iax').className = 'estado' + (s.voz ? ' voz' : ''); // aviso fijo y discreto en Inicio
   $('iax').textContent = s.voz ? 'Voz lista · la IA para texto y fotos está apagada' : 'IA apagada por privacidad · registra a mano';
@@ -1969,7 +2028,7 @@ function pintaIA() {
   $('crb').disabled = off; $('crx').hidden = !off;
   $('cnb').disabled = off; $('cnx').hidden = !off;
   $('au').disabled = off;
-  $('aux').textContent = !off ? 'Al escribir un gasto se guarda sin pedirte revisarlo.' : s.voz ? 'La IA está apagada para el texto escrito; la voz tiene su propio interruptor, abajo.' : 'La IA está apagada: registra a mano.';
+  $('aux').textContent = !off ? 'Si indicas cómo pagaste, se guarda al momento. Si falta el pago, te lo preguntamos.' : s.voz ? 'La IA está apagada para el texto escrito; la voz tiene su propio interruptor, abajo.' : 'La IA está apagada: registra a mano.';
   $('ia').placeholder = off ? 'Ej. tacos 150' : 'Ej. Ayer gasté $180 en tacos'; // sin IA solo se entienden conceptos ya registrados
   $('mic').classList.toggle('apagado', !s.voz); $('mic').setAttribute('aria-label', s.voz ? 'Dictar' : 'Dictar (la voz está apagada)');
 }
@@ -1983,11 +2042,24 @@ function barra(titulo, der, pct, color) {
   l.append(el('div', '', titulo), el('span', '', der));
   i.style.background = color; i.style.width = Math.max(0, Math.min(100, pct)) + '%'; b.append(i); w.append(l, b); return w;
 }
+function reportePago28(mes){
+  const box=$('pagoMes28');
+  box.replaceChildren();box.hidden=!mes;
+  if(!mes)return;
+  box.append(el('h2','','Forma de pago'),el('p','rc2','Solo gastos de casa del mes'));
+  if(!mes.porPago){box.append(el('p','rc2','Conéctate para actualizar el desglose.'));return;}
+  for(const k of ['Efectivo','Tarjeta','Sin dato']){
+    const importe=mes.porPago[k]||0, n=el('div','bl');
+    const pct=mes.total>0?(importe*100/mes.total).toLocaleString('es-MX',{maximumFractionDigits:1}):'0';
+    n.append(el('span','',k),el('span','',priv()?'Monto oculto':money(importe)+' · '+pct+' %'));box.append(n);
+  }
+}
 function pintaReportes(r) {
   const h = hoy(), mes = MESES[Number(h.slice(5, 7)) - 1];
   $('rt').textContent = 'Resumen de ' + mes;
   const box = $('rb'); box.textContent = '';
   const valido = r && r.mes && r.mesDe === h.slice(0, 7);
+  reportePago28(valido?r.mes:null);
   if(priv()){
     for(const id of ['gl','rcmp','rper','mpb'])$(id).replaceChildren();
     for(const key of ['Total del mes',...CATS3])box.append(el('p','',key+' · '+money(0)));
@@ -2167,7 +2239,7 @@ function filaGasto(x) {
   const be = el('button', 'mini', 'Editar'), bf = el('button', 'mini', 'Fijo'), bd = el('button', 'mini del', 'Borrar');
   be.onclick = () => editar(x); bf.onclick = () => fijoDesde(x); bd.onclick = () => borrar(x);
   top.append(el('div', 'rc1', sinQuien(x.c)), el('div', 'rm', money(x.m)));
-  if (x.pend) { const qi = x.qid && q().find(y => y.id === x.qid); acts.append(el('span', 'rc2', qi && qi.err ? 'No se guardó · revisa en Inicio' : 'Cambio pendiente · espera para editar o borrar')); } else acts.append(be, bf, bd); bot.append(el('div', 'rc2', ddmm(x.f) + ' · ' + x.k + (quienDe(x.c) ? ' · ' + quienDe(x.c) : '')), acts); row.append(top, bot);
+  if (x.pend) { const qi = x.qid && q().find(y => y.id === x.qid); acts.append(el('span', 'rc2', qi && qi.err ? 'No se guardó · revisa en Inicio' : 'Cambio pendiente · espera para editar o borrar')); } else acts.append(be, bf, bd); bot.append(el('div', 'rc2', ddmm(x.f) + ' · ' + x.k + ' · ' + (x.pago||'Sin dato') + (quienDe(x.c) ? ' · ' + quienDe(x.c) : '')), acts); row.append(top, bot);
   return row;
 }
 function ambitoP2(x){return ['DR','ORL'].includes(quienDe(x.c))?'Proyectos':'Casa';}
@@ -2181,7 +2253,7 @@ function gruposP2(j){
   });
 }
 function pintaMov(j) {
-  const f = { q: $('mq').value.trim(), cat: $('mk').value, de: $('mp').value }, buscando = !!(f.q || f.cat || f.de), activo = !!filtroDia || buscando;
+  const f = { q: $('mq').value.trim(), cat: $('mk').value, pago: $('mpago').value, de: $('mp').value }, buscando = !!(f.q || f.cat || f.de || f.pago), activo = !!filtroDia || buscando;
   $('mdia').value = filtroDia;
   $('mt').textContent = filtroDia && !buscando ? 'Gastos del ' + larga(filtroDia) : activo ? 'Resultados' : 'Últimos gastos';
   const rs = $('mres'); rs.textContent = '';
@@ -2214,7 +2286,7 @@ async function movCargar(forzar) {
     if (forzar !== true && !q().length && Date.now() - (Number(L.movT) || 0) < 15000) return; // acaba de actualizarse junto con el resumen
   } else if (!$('ml').children.length || $('ml').querySelector('.sk') || !sin) { if (sin) skeleton($('ml'), 4); }
   try {
-    const j = await call({ accion: 'movimientos', desde: filtroDia, hasta: filtroDia, q: $('mq').value.trim(), cat: $('mk').value, de: $('mp').value, limite: hayFiltro() ? 300 : 30 });
+    const j = await call({ accion: 'movimientos', desde: filtroDia, hasta: filtroDia, q: $('mq').value.trim(), cat: $('mk').value, pago: $('mpago').value, de: $('mp').value, limite: hayFiltro() ? 300 : 30 });
     if(rev!==revision27||clave!==JSON.stringify(filtro27()))return;
     if(!sin){vistaFiltro27=JSON.stringify(j);return pintaMov(movVista27());}
     if (sin) { try { L.mov = JSON.stringify(j); L.movT = String(Date.now()); } catch (e) {} }
@@ -2243,7 +2315,7 @@ function pintaFrecuentes(r) {
   $('fqw').hidden = !l.length;
   l.forEach(x => {
     const b = el('button', 'chip', x.c); b.type = 'button';
-    b.onclick = () => { if(priv())return say('Abre el ojo para usar el monto.');if (editando || borrId) cancelaEdicion(true); $('f').value = hoy(); $('c').value = x.c; $('m').value = x.m; ponCat(x.k); abreRegistro({ foco: 'm' }); try { $('m').select(); } catch (e) {} say('Listo: ajusta el monto si cambió y pulsa Guardar gasto.'); };
+    b.onclick = () => { if(priv())return say('Abre el ojo para usar el monto.');if (editando || borrId) cancelaEdicion(true); $('f').value = hoy(); $('c').value = x.c; $('m').value = x.m; ponCat(x.k); ponPago28(''); abreRegistro({ foco: 'm' }); try { $('m').select(); } catch (e) {} say('Listo: ajusta el monto si cambió y pulsa Guardar gasto.'); };
     box.append(b);
   });
 }
@@ -2254,7 +2326,7 @@ function editar(x) {
   editando = { ...x,row: x.row, c: x.c, m: x.m, q: quienDe(x.c) };
   if(priv()){editando=null;return say('Abre el ojo para editar el monto.');}
   $('regfoto').hidden=true;
-  $('f').value = esFecha(x.f) ? x.f : hoy(); $('c').value = sinQuien(x.c); $('m').value = x.m; ponCat(x.k);
+  $('f').value = esFecha(x.f) ? x.f : hoy(); $('c').value = sinQuien(x.c); $('m').value = x.m; ponCat(x.k); ponPago28(x.pago);
   quitaFoto(); $('fwrap').hidden = true; $('fest').hidden = true; // editar no cambia la foto: se ve con "Ver foto del ticket"
   $('regt').textContent = 'Editar gasto'; $('cn').hidden = false; pintaViaje(); tkData=null; $('tkb').hidden=false; $('tkb').textContent='Consultar foto del ticket';
   abreRegistro({ foco: 'm' }); ponGo(''); say('Editando: cambia lo que necesites y pulsa Guardar cambios.');
@@ -2262,7 +2334,7 @@ function editar(x) {
 function cancelaEdicion(silencio) {
   $('regfoto').hidden=false;
   editando = null; borrId = ''; $('go').textContent = 'Guardar gasto'; $('regt').textContent = 'Registrar gasto'; $('cn').hidden = true; $('tkb').hidden = true; tkData = null; $('fwrap').hidden = false; pintaViaje();
-  $('c').value = ''; $('m').value = ''; $('f').value = hoy(); limpiaAyudas(); if (!silencio) say('');
+  $('c').value = ''; $('m').value = ''; $('f').value = hoy(); ponPago28(''); limpiaAyudas(); if (!silencio) say('');
 }
 function borrar(x) { cambio27(x,{accion:'borrar'},5000); }
 
@@ -2275,6 +2347,15 @@ function pintaFijos(l) {
     if(!x||typeof x!=='object'){box.append(el('div','rc2','Fijo ilegible. Revisa su configuración.'));return;}
     const row = el('div', 'row'), c = el('div', 'rl'), rr = el('div', 'rr'), b = el('button', 'mini del', 'Borrar');
     c.append(el('div', 'rc1', x.c), el('div', 'rc2', 'Día ' + x.dia + ' · ' + x.k));
+    const sel=el('select');sel.setAttribute('aria-label','Forma de pago de '+x.c);
+    for(const v of ['','Efectivo','Tarjeta'])sel.add(new Option(v||'Sin dato',v));
+    sel.value=x.pago||'';
+    sel.onchange=async()=>{
+      sel.disabled=true;
+      try{pintaFijos((await call({accion:'fijo_pago',id:x.id,pago:sel.value})).fijos);say('Forma de pago actualizada para los próximos gastos.');}
+      catch(e){sel.value=x.pago||'';say(errMsg(e));}finally{sel.disabled=false;}
+    };
+    c.append(sel);
     if(x.nota)c.append(el('div','rc2',x.nota));
     b.onclick = () => fijoBorrar(x); rr.append(el('div', 'rm', money(x.m)), b); row.append(c, rr); box.append(row);
   });
@@ -2287,10 +2368,11 @@ async function fijoAgregar() {
   const monto = leeMonto($('xm').value), concepto = $('xc').value.trim(), dia = parseInt($('xd').value, 10);
   if (!concepto || !(dia >= 1 && dia <= 31)) return say('Falta el concepto o un día del 1 al 31.');
   if (!(monto > 0)) return say(MSG_MONTO);
+  if(!$('xaPago').value)return say('Elige cómo se paga el gasto fijo.');
   $('xa').disabled = true;
   try {
-    const j = await call({ accion: 'fijo_agregar', concepto, monto, cat: $('xk').value, dia, hoy: hoy() });
-    pintaFijos(j.fijos); $('xc').value = ''; $('xm').value = ''; $('xd').value = ''; say('Fijo agregado: ' + concepto + ' el día ' + dia + ' de cada mes.');
+    const j = await call({ accion: 'fijo_agregar', concepto, monto, cat: $('xk').value, pago:$('xaPago').value, dia, hoy: hoy() });
+    pintaFijos(j.fijos); $('xaPago').value=''; $('xc').value = ''; $('xm').value = ''; $('xd').value = ''; say('Fijo agregado: ' + concepto + ' el día ' + dia + ' de cada mes.');
   } catch (e) { say(errMsg(e)); } finally { $('xa').disabled = false; }
 }
 async function fijoBorrar(x) {
@@ -2307,7 +2389,7 @@ async function fijoDesde(x) {
   if (!(dia >= 1 && dia <= 31)) return say('Falta un día válido del 1 al 31.');
   say('Guardando gasto fijo…');
   try {
-    const j = await call({ accion: 'fijo_agregar', concepto: nombre, monto: x.m, cat: x.k, dia, hoy: hoy(), omitirMes: x.f.slice(0, 7) === hoy().slice(0, 7) });
+    const j = await call({ accion: 'fijo_agregar', concepto: nombre, monto: x.m, cat: x.k, pago:x.pago||'', dia, hoy: hoy(), omitirMes: x.f.slice(0, 7) === hoy().slice(0, 7) });
     if (tab === 'aju') pintaFijos(j.fijos);
     say('Fijo agregado: ' + nombre + ' el día ' + dia + ' de cada mes.');
   } catch (e) { say(errMsg(e)); }
@@ -2383,7 +2465,7 @@ async function respaldoAhora() {
   try { pintaRespaldos((await call({ accion: 'respaldo_ahora' }, LENTO_MS)).respaldos); say('Guardado: respaldo creado en tu Drive.'); } catch (e) { say(errMsg(e)); }
 }
 async function respaldoRestaurar(x) {
-  const t = prompt('Vas a reemplazar los gastos actuales (columnas A a D de Registro) por los de este respaldo:\n' + x.n + '\nAntes se guarda una copia del estado de hoy.\n\nEscribe RESTAURAR para continuar.', '');
+  const t = prompt('Vas a reemplazar los gastos actuales (columnas A a E de Registro) por los de este respaldo:\n' + x.n + '\nAntes se guarda una copia del estado de hoy.\n\nEscribe RESTAURAR para continuar.', '');
   if (t === null) return;
   if (t.trim() !== 'RESTAURAR') return say('Revisa: escribe RESTAURAR tal cual para confirmar.');
   say('Restaurando…');
@@ -2665,7 +2747,7 @@ function pintaBorradores() {
   l.forEach(b => {
     const w = el('div', 'bd'), top = el('div', 'top'), sub = el('div', 'rc2'), acts = el('div', 'acts');
     top.append(el('div', 'rc1', sinQuien(b.c)), el('div', 'rm', money(b.m)));
-    sub.append(ddmm(b.f) + ' · ' + b.k + ' · ' + (FUENTE[b.src] || b.src));
+    sub.append(ddmm(b.f) + ' · ' + b.k + ' · ' + (b.pago||'Tarjeta') + ' · ' + (FUENTE[b.src] || b.src));
     if (b.dup) sub.append(el('span', 'tag', 'Parece ya registrado'));
     const ba = el('button', 'mini ap', 'Aprobar'), be = el('button', 'mini', 'Editar'), bx = el('button', 'mini del', 'Descartar');
     ba.onclick = () => apruebaBor(b); be.onclick = () => editaBor(b); bx.onclick = () => descartaBor(b);
@@ -2674,7 +2756,7 @@ function pintaBorradores() {
 }
 function apruebaBor(b) {
   if(b.dup && !confirm('Ya hay un gasto de importe y fecha similares. ¿Registrar otra compra distinta?')) return;
-  if (!agregaGasto({ id: nuevoId(), fecha: b.f, concepto: b.c, cat: b.k, monto: b.m, borr: b.id, confirmarCoincidencia:b.dup===true }, { mxn: true })) return;
+  if (!agregaGasto({ id: nuevoId(), fecha: b.f, concepto: b.c, cat: b.k, monto: b.m, pago:b.pago||'Tarjeta', borr: b.id, confirmarCoincidencia:b.dup===true }, { mxn: true })) return;
   guardaBor(leeBor().filter(x => x.id !== b.id));
 }
 async function descartaBor(b) {
@@ -2684,7 +2766,7 @@ async function descartaBor(b) {
 function editaBor(b) {
   if(priv())return say('Abre el ojo para editar el monto.');
   if (editando) cancelaEdicion(true); borrId = b.id;
-  $('f').value = esFecha(b.f) ? b.f : hoy(); $('c').value = sinQuien(b.c); $('m').value = b.m; ponCat(b.k); $('cn').hidden = false;
+  $('f').value = esFecha(b.f) ? b.f : hoy(); $('c').value = sinQuien(b.c); $('m').value = b.m; ponCat(b.k); ponPago28(b.pago||'Tarjeta'); $('cn').hidden = false;
   $('regt').textContent = 'Revisar aviso'; abreRegistro({ foco: 'c' }); say('Editando el aviso: ajusta y pulsa Guardar gasto.');
 }
 
@@ -2693,7 +2775,7 @@ function apruebaTodos() {
   const l = leeBor().filter(b => !b.dup);
   if (!l.length || !confirm('¿Aprobar ' + l.length + ' gastos de golpe? Se guardan tal como aparecen.')) return;
   const ok = [];
-  l.forEach(b => { if (agregaGasto({ id: nuevoId(), fecha: b.f, concepto: b.c, cat: b.k, monto: b.m, borr: b.id }, { mxn: true })) ok.push(b.id); });
+  l.forEach(b => { if (agregaGasto({ id: nuevoId(), fecha: b.f, concepto: b.c, cat: b.k, monto: b.m, pago:b.pago||'Tarjeta', borr: b.id }, { mxn: true })) ok.push(b.id); });
   guardaBor(leeBor().filter(x => ok.indexOf(x.id) < 0));
 }
 
@@ -2717,7 +2799,7 @@ async function susFijo(x) {
   const dia = parseInt(v, 10); if (!(dia >= 1 && dia <= 31)) return say('Falta un día válido del 1 al 31.');
   say('Guardando gasto fijo…');
   try {
-    const j = await call({ accion: 'fijo_agregar', concepto: x.c, monto: x.m, cat: x.k, dia, hoy: hoy(), omitirMes: !!x.ya });
+    const j = await call({ accion: 'fijo_agregar', concepto: x.c, monto: x.m, cat: x.k, pago:x.pago||'', dia, hoy: hoy(), omitirMes: !!x.ya });
     quitaSus(x); if (tab === 'aju') pintaFijos(j.fijos); say('Fijo agregado: ' + x.c + ' el día ' + dia + ' de cada mes.');
   } catch (e) { say(errMsg(e)); }
 }
@@ -2985,15 +3067,18 @@ function itemsAgregar() {
   if(sucia(act))$('lin').value='';pintaCompras();$('lin').focus();
 }
 function listaAGasto() {
+  const pago=$('lgoPago').value;
+  if(!pago)return say('Elige Efectivo o Tarjeta antes de guardar la compra.');
   const act=lActiva();if(!act)return;
   let entry;try{entry=CM.receipt(act,nuevoId(),hoy());}catch(e){return say(e.message);}
   if(!confirm('¿Registrar '+entry.items.length+' producto(s) seleccionado(s) de '+act.n+' por '+money(entry.total)+'? Los demás quedan pendientes.'))return;
   // Persist the weekly breakdown before allowing the expense into the durable queue.
   const prev=CM.copy(act);CM.record(act,entry,lTick());if(!sucia(act)){Object.assign(act,prev);return;}
   const compra=entry.items.map(x=>({n:x.n,q:x.q,p:x.p}));
-  if(!agregaGasto({id:entry.id,fecha:entry.f,concepto:act.n,cat:act.cat,monto:entry.total,compra},{mxn:true})){
+  if(!agregaGasto({id:entry.id,fecha:entry.f,concepto:act.n,cat:act.cat,monto:entry.total,pago,compra},{mxn:true})){
     Object.assign(act,prev);sucia(act);pintaCompras();return;
   }
+  $('lgoPago').value='';
   compra.forEach(c=>{const k=precioKey(c.n,c.q),o=prc[k]||{c:0};prc[k]={n:c.n,q:c.q,p:c.p,c:(o.c||0)+1,f:hoy()};});
   try{L.prc=JSON.stringify(prc);}catch(e){}
   pintaCompras();
@@ -3137,7 +3222,7 @@ function togglePriv() {
 (() => {
   for(const id of ['m','pp','xm','gob','ia','qi'])$(id)?.addEventListener('input',()=>borradores27.delete(id));
   const sp=$('splash');
-  if(sp){if(L.portada27==='p271')sp.remove();else{L.portada27='p271';setTimeout(()=>sp.remove(),195)}}
+  if(sp){if(L.portada27==='p28')sp.remove();else{L.portada27='p28';setTimeout(()=>sp.remove(),195)}}
   $('sg1').onclick = () => { lVista = 1; pintaCompras(); }; $('sg2').onclick = () => { lVista = 2; pintaCompras(); }; $('sg3').onclick = () => { lVista = 3; pintaCompras(); }; $('lhweek').onchange = pintaHistorial;
   $('lia').onclick = itemsAgregar; $('lin').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); itemsAgregar(); } });
   $('lgo').onclick = listaAGasto;
@@ -3162,7 +3247,7 @@ function togglePriv() {
   ['ia', 'qi'].forEach(i => $(i).addEventListener('input', () => { delete $(i).dataset.voz; syncEnviar(); })); // N-2: si el dictado se edita a mano, deja de ser voz
   jkConfig(); aplicarTema(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { aplicarTema(); if (tab === 'rep') pintaReportes(leeRes()); });
   const deb = (f, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
-  $('mq').addEventListener('input', deb(movCargar, 350)); $('mk').onchange = movCargar; $('mp').onchange = movCargar;
+  $('mq').addEventListener('input', deb(movCargar, 350)); $('mk').onchange = movCargar; $('mp').onchange = movCargar; $('mpago').onchange=movCargar;
   $('ptb').onclick = guardarDividido;
   $('tkb').onclick = async () => { if(!tkData && editando)await ticketCheck(editando);if(!tkData)return say('No se encontró una foto disponible.'); $('tki').src = 'data:' + tkData.mime + ';base64,' + tkData.data; $('tkv').hidden = false; };
   $('tkx').onclick = () => { $('tkv').hidden = true; $('tki').removeAttribute('src'); };
@@ -3217,7 +3302,7 @@ function togglePriv() {
   if (lockActivo()) lkMostrar('abrir');
   pintaViaje();
   $('au').checked = L.au !== '0'; $('au').onchange = () => { L.au = $('au').checked ? '1' : '0'; };
-  $('vzd').checked = vozDirecta(); $('vzd').onchange = () => { try { L.vozDirecta = $('vzd').checked ? '1' : '0'; } catch (e) {} say($('vzd').checked ? 'Guardado: la voz se guarda sin confirmar (con Deshacer).' : 'Guardado: la voz te pedirá revisar antes de guardar.'); };
+  $('vzd').checked = vozDirecta(); $('vzd').onchange = () => { try { L.vozDirecta = $('vzd').checked ? '1' : '0'; } catch (e) {} say($('vzd').checked ? 'Guardado: la voz se guarda al indicar la forma de pago.' : 'Guardado: la voz te pedirá revisar antes de guardar.'); };
   mic($('mic'), $('ia'), ia, $('hint'), { puerta: puertaVoz });
   mic($('qmic'), $('qi'), preguntar, null, { sinAudio: true }); // el servidor no acepta audio en "preguntar": en iPhone no se graba
   syncEnviar();
@@ -3230,6 +3315,14 @@ function togglePriv() {
   $('reg').onclick = e => { if (e.target === $('reg')) cierraRegistro(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('origen27').open && regEstado === 'abierta' && $('avz').hidden && $('ts').hidden && $('tkv').hidden) cierraRegistro(); });
   $('ulv').onclick = () => { filtroDia = ''; setTab('mov'); };
+  for(const b of $('pago28').children){
+    b.onclick=()=>ponPago28(b.dataset.pago);
+    b.onkeydown=e=>{
+      if(/^Arrow(Left|Right|Up|Down)$/.test(e.key)){
+        e.preventDefault();const otro=b.nextElementSibling||b.previousElementSibling;otro.focus();otro.click();
+      }
+    };
+  }
   document.querySelectorAll('#kb button').forEach(b => b.onclick = () => ponCat(b.dataset.cat)); ponCat($('k').value);
   ['c', 'm'].forEach(id => { $(id).addEventListener('input', () => { $(id).dataset.tocado = '1'; if ($(id).getAttribute('aria-invalid') === 'true') validaCampo(id); }); $(id).addEventListener('blur', () => { if ($(id).dataset.tocado) validaCampo(id); }); });
   $('f').addEventListener('change', () => validaCampo('f'));
@@ -3238,7 +3331,7 @@ function togglePriv() {
   setReg('cerrada');
   $('cal').onchange = e => { const f = e.target.value; e.target.value = ''; if (esFecha(f)) verDia(f); };
   $('mdia').onchange = e => { filtroDia = esFecha(e.target.value) ? e.target.value : ''; movCargar(); };
-  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { filtroDia = b.dataset.d === 'hoy' ? hoy() : b.dataset.d === 'ayer' ? ayer() : ''; if (b.dataset.d === 'todo') { $('mq').value = ''; $('mk').value = ''; $('mp').value = ''; } movCargar(); });
+  document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { filtroDia = b.dataset.d === 'hoy' ? hoy() : b.dataset.d === 'ayer' ? ayer() : ''; if (b.dataset.d === 'todo') { $('mq').value = ''; $('mk').value = ''; $('mp').value = ''; $('mpago').value=''; } movCargar(); });
   const noBlq = () => { noBloquear = true; setTimeout(() => { noBloquear = false; }, 180000); };
   $('fb').onclick = () => hoja($('ts'), true);
   $('tsx').onclick = () => hoja($('ts'), false);
@@ -3280,7 +3373,40 @@ function togglePriv() {
   window.addEventListener('pagehide', lstGuarda);
   document.addEventListener('visibilitychange', () => { if (document.hidden) lstGuarda(); else lstSync(); });
   init();
-  if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  if ('serviceWorker' in navigator) addEventListener('load', async () => {
+    const aviso=$('actualizar28'), sw=navigator.serviceWorker;
+    const actual=document.querySelector('meta[name="application-version"]').content;
+    let recargando=false, buscando=false;
+    aviso.onclick=()=>{
+      if(recargando)return;
+      if($('ib').disabled&&!$('reg').inert)return say('Espera a que termine la captura.');
+      if($('reg').dataset.state==='open'||busy||fotoActual||$('c').value||$('m').value||$('ia').value||
+         borradores27.size||document.querySelector('dialog[open]')||!$('lock').hidden)
+        return say('Termina la captura o el envío antes de actualizar.');
+      if(!navigator.onLine)return say('Conéctate para actualizar.');
+      if(typeof L.lst==='string'&&lSync)return say('Espera a que termine la sincronización de Compras.');
+      recargando=true;location.reload();
+    };
+    try{
+      const registro=await sw.register('sw.js',{updateViaCache:'none'});
+      async function comprobar(){
+        if(buscando||document.hidden||!navigator.onLine)return;
+        buscando=true;
+        try{
+          await registro.update();
+          const resp=await fetch('./manifest.json',{cache:'no-store'});
+          if(!resp.ok)return;
+          const version=(await resp.json()).version;
+          if(version)aviso.hidden=version===actual;
+        }catch(_){}finally{buscando=false;}
+      }
+      sw.addEventListener('controllerchange',comprobar);
+      document.addEventListener('visibilitychange',comprobar);
+      addEventListener('online',comprobar);
+      setInterval(comprobar,120000);
+      comprobar();
+    }catch(_){}
+  });
   // Accesos rápidos del icono (Android): ?a=voz | ticket | hoy
   try {
     const a = new URLSearchParams(location.search).get('a');

@@ -2,8 +2,8 @@
 // La versión cambia en 3 lugares a la vez (V, SHELL y el ?v= de compras-model.js en index.html)
 // Fase 1 (2026.11.02-diseno.1): se agregan las letras de la app (Manrope y Bricolage Grotesque, OFL) al armazón
 // Fase 2 (2026.11.02-diseno.2): Inicio y la hoja de Registrar; mismo armazón, versión nueva
-const V = 'jk-compras-20261222-p271';
-const SHELL = ['compras-model.js?v=20261222-p271', './', 'index.html', 'manifest.json?v=p271', 'logo.png?v=3', 'icon.png?v=2', 'icon-192.png?v=2', 'icon-192.png?v=3', 'icon-maskable-512.png?v=3', 'icon-512.png?v=3', 'fonts/manrope-latin-wght.woff2', 'fonts/bricolage-latin-wght.woff2'];
+const V = 'jk-compras-20261223-p281';
+const SHELL = ['compras-model.js?v=20261223-p281', './', 'index.html', 'manifest.json?v=p281', 'logo.png?v=3', 'icon.png?v=2', 'icon-192.png?v=2', 'icon-192.png?v=3', 'icon-maskable-512.png?v=3', 'icon-512.png?v=3', 'fonts/manrope-latin-wght.woff2', 'fonts/bricolage-latin-wght.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
 });
@@ -20,11 +20,26 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') { // la app: red primero (siempre la versión nueva); si tarda o no hay internet, la guardada
     e.respondWith((async () => {
       const c = await caches.open(V);
-      try {
-        const res = await Promise.race([fetch(r), new Promise((_, no) => setTimeout(no, 3500))]);
-        if (res && res.ok) c.put('index.html', res.clone());
+      const copia = async () => (await c.match('index.html')) || (await c.match('./')) || Response.error();
+      if (self.navigator?.onLine === false) return copia();
+      // IM-10. El plazo incluye el cuerpo completo. No sustituir la copia con una descarga parcial.
+      const control = new AbortController();
+      let reloj;
+      const bajar = async () => {
+        const res = await fetch(r, {cache:'no-store', signal:control.signal});
+        if (!res.ok) throw Error('Sin página disponible');
+        await res.clone().arrayBuffer();
         return res;
-      } catch (_) { return (await c.match('index.html')) || (await c.match('./')) || Response.error(); }
+      };
+      try {
+        const limite = new Promise((_, rechazar) => {
+          reloj = setTimeout(() => { rechazar(Error('Tiempo agotado')); control.abort(); }, 3500);
+        });
+        const res = await Promise.race([bajar(), limite]);
+        e.waitUntil(c.put('index.html',res.clone()).catch(()=>{}));
+        return res;
+      } catch (_) { return copia(); }
+      finally { clearTimeout(reloj); }
     })());
     return;
   }
